@@ -55,12 +55,12 @@ def demo_step_2_project_configuration():
     print(f"   Client ID: {client_id}")
     print(f"   Email: {email}")
     
-    # Annotation guide
+    # Annotation guide for object detection
     annotation_guide = [
         {
             "question_number": 1,
-            "question": "Is the fruit ripe or unripe?",
-            "option_type": "dropdown",
+            "question": "Draw bounding box around each fruit and classify its ripeness",
+            "option_type": "bounding_box",
             "required": True,
             "options": [
                 {"option_name": "Ripe"},
@@ -72,6 +72,7 @@ def demo_step_2_project_configuration():
     print("   Annotation Guide:")
     for guide in annotation_guide:
         print(f"     Question {guide['question_number']}: {guide['question']}")
+        print(f"     Type: {guide['option_type']}")
         print(f"     Options: {[opt['option_name'] for opt in guide['options']]}")
     
     return {

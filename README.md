@@ -1,6 +1,6 @@
-# Labellerr SDK: Fruit Ripeness Classification
+# Labellerr SDK: Fruit Object Detection
 
-This project demonstrates how to use Labellerr's Python SDK to create an image annotation project for classifying fruits as "ripe" or "unripe".
+This project demonstrates how to use Labellerr's Python SDK to create an object detection annotation project for drawing bounding boxes around fruits and classifying their ripeness.
 
 ## 🚀 Quick Start
 
@@ -54,10 +54,10 @@ This project uses the "Ripe and Unripe Tomatoes" dataset from Kaggle, which cont
 - Perfect for binary classification
 
 ## 🎯 Annotation Process
-1. **Project Creation**: Creates a Labellerr project with "Ripe" vs "Unripe" labels
+1. **Project Creation**: Creates a Labellerr project with bounding box annotation + ripeness classification
 2. **Image Upload**: Automatically uploads all fruit images
-3. **Annotation**: Annotators classify each image
-4. **Export**: Download labeled data in JSON/CSV format
+3. **Annotation**: Annotators draw bounding boxes around each fruit and classify ripeness
+4. **Export**: Download labeled data with bounding box coordinates in JSON/CSV/COCO format
 
 ## 📝 Output
 The script will:
@@ -67,9 +67,10 @@ The script will:
 - Export labeled data when complete
 
 ## 🛠️ Customization
-- Modify `annotation_guide` in the script to change questions/options
+- Modify `annotation_guide` in the script to change annotation types (bounding_box, polygon, keypoint)
 - Change dataset by modifying the Kaggle dataset ID
-- Adjust export format (JSON, CSV, COCO)
+- Adjust export format (JSON, CSV, COCO with bounding box coordinates)
+- Add more annotation types for complex object detection tasks
 
 ## 📚 API Reference
 - [Labellerr SDK Documentation](https://docs.labellerr.com/)

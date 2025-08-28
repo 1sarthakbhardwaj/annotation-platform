@@ -1,6 +1,6 @@
 # 🚀 Quick Start Guide
 
-Get up and running with Labellerr SDK in 5 minutes!
+Get up and running with Labellerr SDK for Object Detection in 5 minutes!
 
 ## ⚡ Super Quick Setup
 
@@ -38,10 +38,10 @@ python fruit_annotation.py
 
 ## 🎯 What You'll Get
 
-- ✅ Labellerr project with "Ripe" vs "Unripe" classification
+- ✅ Labellerr project with bounding box object detection
 - ✅ Fruit images automatically uploaded from Kaggle
-- ✅ Ready for annotation by your team
-- ✅ Export configuration for labeled data
+- ✅ Ready for annotators to draw bounding boxes around fruits
+- ✅ Export configuration for labeled data with coordinates
 
 ## 🔑 Required Credentials
 

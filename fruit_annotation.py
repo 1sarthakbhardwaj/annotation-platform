@@ -58,8 +58,8 @@ class FruitAnnotationProject:
         # Project configuration
         self.client_id = os.getenv('LABELLERR_CLIENT_ID')
         self.email = os.getenv('LABELLERR_EMAIL')
-        self.project_name = os.getenv('PROJECT_NAME', 'Fruit_Ripeness_Classification')
-        self.dataset_name = os.getenv('DATASET_NAME', 'Ripe_Unripe_Tomatoes')
+        self.project_name = os.getenv('PROJECT_NAME', 'Fruit_Object_Detection')
+        self.dataset_name = os.getenv('DATASET_NAME', 'Ripe_Unripe_Fruit_Detection')
         self.export_format = os.getenv('EXPORT_FORMAT', 'json')
         
         # Paths
@@ -192,17 +192,18 @@ class FruitAnnotationProject:
         try:
             logger.info("Creating Labellerr annotation project...")
             
-            # Define the annotation guide
+            # Define the annotation guide for object detection
             annotation_guide = [
                 {
                     "question_number": 1,
-                    "question": "Is the fruit ripe or unripe?",
-                    "option_type": "dropdown",
+                    "question": "Draw bounding box around each fruit and classify its ripeness",
+                    "option_type": "bounding_box",
                     "required": True,
                     "options": [
                         {"option_name": "Ripe"},
                         {"option_name": "Unripe"}
-                    ]
+                    ],
+                    "description": "Draw a rectangle around each fruit you can see in the image, then select whether it's ripe or unripe"
                 }
             ]
             
@@ -215,7 +216,7 @@ class FruitAnnotationProject:
                 "annotation_guide": annotation_guide,
                 "folder_to_upload": str(self.images_dir),
                 "dataset_name": self.dataset_name,
-                "dataset_description": "Fruit ripeness classification dataset for ML training",
+                "dataset_description": "Fruit object detection dataset with bounding boxes for ML training",
                 "autolabel": False  # Disable auto-labeling, manual annotation only
             }
             
@@ -266,7 +267,7 @@ class FruitAnnotationProject:
             
             export_config = {
                 "export_name": f"{self.project_name}_Export",
-                "export_description": "Export of ripe/unripe fruit classifications",
+                "export_description": "Export of fruit bounding boxes with ripeness classifications",
                 "export_format": self.export_format,
                 "statuses": ["accepted"]  # Only export accepted annotations
             }
@@ -292,7 +293,7 @@ class FruitAnnotationProject:
     
     def run_complete_workflow(self):
         """Run the complete annotation workflow."""
-        logger.info("🚀 Starting Fruit Ripeness Annotation Workflow")
+        logger.info("🚀 Starting Fruit Object Detection Annotation Workflow")
         logger.info("=" * 50)
         
         # Step 1: Download dataset
@@ -317,7 +318,8 @@ class FruitAnnotationProject:
         logger.info("✅ Workflow completed successfully!")
         logger.info(f"📊 Project ID: {self.project_id}")
         logger.info(f"🔗 Monitor progress: https://app.labellerr.com/projects/{self.project_id}")
-        logger.info("📁 Images uploaded to Labellerr for annotation")
+        logger.info("📁 Images uploaded to Labellerr for object detection annotation")
+        logger.info("🔲 Annotators will draw bounding boxes around each fruit")
         logger.info("📤 Export created for downloading labeled data")
         
         return True
@@ -332,11 +334,12 @@ def main():
         success = project.run_complete_workflow()
         
         if success:
-            print("\n🎉 Success! Your fruit annotation project is ready.")
+            print("\n🎉 Success! Your fruit object detection project is ready!")
             print("Next steps:")
             print("1. Visit the Labellerr dashboard to monitor progress")
-            print("2. Assign annotators to label the images")
+            print("2. Assign annotators to draw bounding boxes around fruits")
             print("3. Download the exported labeled data when complete")
+            print("4. Use the data to train object detection ML models!")
         else:
             print("\n❌ Workflow failed. Check the logs above for details.")
             sys.exit(1)

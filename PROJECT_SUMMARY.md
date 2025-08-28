@@ -1,7 +1,7 @@
-# 🍎 Labellerr SDK Integration - Project Summary
+# 🔲 Labellerr SDK Integration - Object Detection Project Summary
 
 ## 📋 **Project Overview**
-Complete Labellerr SDK integration for automated fruit ripeness classification with end-to-end automation pipeline.
+Complete Labellerr SDK integration for automated fruit object detection with bounding boxes and end-to-end automation pipeline.
 
 ## ✅ **What's Been Completed**
 
@@ -13,7 +13,7 @@ Complete Labellerr SDK integration for automated fruit ripeness classification w
 
 ### 2. **Project Infrastructure**
 - ✅ **Dataset**: Downloaded 354 fruit images (ripe vs unripe tomatoes) from Kaggle
-- ✅ **Annotation Workflow**: "Ripe" vs "Unripe" classification system
+- ✅ **Annotation Workflow**: Object detection with bounding boxes + ripeness classification
 - ✅ **Automation**: End-to-end pipeline from dataset download to labeled data export
 - ✅ **Project Structure**: Organized file structure with clear documentation
 
@@ -49,10 +49,11 @@ Kaggle: nomadevagency (configured)
 - **Export Ready**: Labeled data ready for ML model training
 
 ### **Use Cases:**
-- **Quality Control**: Classify product ripeness in manufacturing
-- **Agriculture**: Automated fruit/vegetable sorting
-- **Food Industry**: Batch processing of food quality images
-- **Research**: Large-scale dataset annotation for ML research
+- **Object Detection**: Locate and classify individual fruits in images
+- **Quality Control**: Identify ripe vs unripe fruits with precise boundaries
+- **Agriculture**: Automated fruit counting, sizing, and quality assessment
+- **Food Industry**: Batch processing with location and classification data
+- **ML Training**: Perfect dataset for training object detection models
 
 ### **Cost Savings:**
 - **Time**: Automated vs manual labeling (hours → minutes)
@@ -69,8 +70,8 @@ Kaggle: nomadevagency (configured)
 ## 📊 **Technical Specifications**
 
 - **Dataset Size**: 354 images, 234.3 MB
-- **Annotation Type**: Binary classification (Ripe/Unripe)
-- **Export Formats**: JSON, CSV, COCO
+- **Annotation Type**: Object detection with bounding boxes + ripeness classification
+- **Export Formats**: JSON, CSV, COCO (with bounding box coordinates)
 - **API Integration**: Full Labellerr SDK with error handling
 - **Platform**: Python 3.11+, Cross-platform (Mac/Windows/Linux)
 
